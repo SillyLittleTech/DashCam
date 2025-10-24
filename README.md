@@ -1,41 +1,60 @@
-# Kiya Rose Portfolio
+# DashCam!
 
-My Personal Portfolio. I put things here, hopefully it looks good.
+A lightweight SwiftUI control panel for macOS that streamlines development workflows by managing long-running tasks from a single dashboard.
 
-## Tech Stack
+## Overview
 
-- **React 19 + TypeScript** via Vite
-- **Tailwind CSS** for styling with custom material-inspired components
-- **Framer Motion** for smooth, accessible animations
-- **@dnd-kit** for drag-and-drop skill reordering with localStorage persistence
-- **Cloudflare Pages** for global edge hosting and preview environments
+DashCam! provides an intuitive interface to start, stop, and restart common development processes:
 
-## Environment Variables
+- Development server (`npm run dev`)
+- Playwright code generation (`npx playwright codegen`)
+- Git operations
+- Custom workflow commands
 
-- `VITE_PAGECLIP_API_KEY` – Required for the contact form to work. API key from [Pageclip](https://pageclip.co/).
-- `VITE_TURNSTILE_SITE_KEY` (or legacy `VITE_TURNSTYLE_SITE`) – Cloudflare Turnstile site key that powers the human verification step on the contact form.
+The app displays real-time log output for each process, supports log clearing, and lets you configure the project directory so all commands run in the correct location.
 
-Configure these variables in your local `.env` file and in the Cloudflare Pages project settings so production builds hydrate them at runtime.
+## Requirements
 
-## Deployment
+- macOS 13 Ventura or newer
+- Xcode 15 (or newer) with Command Line Tools installed
 
-- Build with `npm run build` (output in `dist/`), then deploy using Wrangler: `npx wrangler pages deploy dist --project-name kiyaverse --compatibility-date=2024-06-01`.
-- GitHub Actions ([`cloudflare-pages-preview.yml`](.github/workflows/cloudflare-pages-preview.yml) and [`cloudflare-pages-merge.yml`](.github/workflows/cloudflare-pages-merge.yml)) run linting, build the bundle, and publish to Cloudflare Pages when enabled. Provide the following repository secrets for automation:
-  - `CLOUDFLARE_ACCOUNT_ID`
-  - `CLOUDFLARE_API_TOKEN` (Pages `Edit` + `Deployments` permissions)
-  - `VITE_PAGECLIP_API_KEY`
-  - `VITE_TURNSTILE_SITE_KEY` (and/or `VITE_TURNSTYLE_SITE` for legacy naming)
+## Getting Started
 
-The repository needs a `FIREBASE_SERVICE_ACCOUNT_KIYAVERSE` secret with deploy access to the `kiyaverse` Firebase project.
+1. Open the project in Xcode:
+   ```bash
+   open DashCam.xcodeproj
+   ```
 
-## Data conversion helper
+2. Choose the _DashboardApp_ scheme and press **⌘R** to build and run.
 
-- `npm run data:to-json -- src/data/projects.ts` exports convertible `export const` values to `src/data/projects.json` alongside round-trip metadata.
-- `npm run data:to-ts -- src/data/projects.json` restores the original TypeScript module (use `--overwrite` to replace an existing file).
-- Pass `--pick projectsFallback,educationFallback` to work with specific exports when a file contains multiple arrays or objects.
-- Open `src/tools/convert.html` in a browser for an all-in-one local UI that handles file drops, selective exports, and downloads without leaving the machine.
+3. Configure the "Project Directory" to point at your development project (defaults to `~/Documents/GitStuff/Portf`).
 
-## JSON visualization helper
+4. Use the Start/Stop/Restart controls for each task. Status chips and logs update in real time.
 
-- Open `src/tools/visualizeme.html` locally to inspect JSON structures with pan/zoom navigation, modal node editing, search, expand/collapse controls, and SVG export.
-- Switch the input mode to load TypeScript data modules directly; the tool converts exports into JSON for editing and can export the updated module back to TypeScript once you save.
+5. Adjust the Playwright port if your dev server runs on a different localhost port.
+
+> **Tip:** Use the **Stop All Tasks** menu item under the app menu (or the shortcut **⇧⌘.**) to terminate all processes quickly.
+
+## Building from Terminal
+
+Build or run the app from Terminal using Swift Package Manager:
+
+```bash
+swift run
+```
+
+Note: If sandboxing prevents SPM from writing to its caches, re-run the command outside the restricted environment or from a regular Terminal session.
+
+## Project Structure
+
+- `Package.swift` – Swift Package manifest
+- `Sources/DashboardApp` – SwiftUI app, view model, and process-management logic
+- `DashCam.xcodeproj` – Xcode project configuration
+
+## Customization
+
+Feel free to customize the commands or add additional cards for new always-on tools your workflow requires.
+
+## License
+
+This project is licensed under the BSD 3-Clause License. See the [LICENSE](LICENSE) file for details.
