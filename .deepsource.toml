@@ -1,0 +1,19 @@
+version = 1
+
+[[analyzers]]
+name = "shell"
+
+[[analyzers]]
+name = "secrets"
+
+[[analyzers]]
+name = "csharp"
+
+[[analyzers]]
+name = "swift"
+
+[[transformers]]
+name = "swift-format"
+
+[[transformers]]
+name = "dotnet-format"
