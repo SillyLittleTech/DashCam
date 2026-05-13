@@ -1,59 +1,60 @@
-# DashCam!
+# DashCam
 
-A lightweight SwiftUI control panel for macOS that streamlines development workflows by managing long-running tasks from a single dashboard.
+A lightweight **cross-platform Tauri** dashboard that streamlines development workflows by managing long-running tasks from a single control panel.
 
 ## Overview
 
-DashCam! provides an intuitive interface to start, stop, and restart common development processes:
+DashCam provides an interface to start, stop, and restart common development processes and workflows:
 
 - Development server (`npm run dev`)
 - Playwright code generation (`npx playwright codegen`)
-- Git operations
-- Custom workflow commands
+- Custom workflow commands (“outlets”)
+- Web previews (webview outlet)
 
 The app displays real-time log output for each process, supports log clearing, and lets you configure the project directory so all commands run in the correct location.
 
 ## Requirements
 
-- macOS 13 Ventura or newer
-- Xcode 15 (or newer) with Command Line Tools installed
+- Node.js (recommended: v20+)
+- Rust toolchain (stable)
+- Platform deps required by Tauri on your OS
 
 ## Getting Started
 
-1. Open the project in Xcode:
-   ```bash
-   open DashCam.xcodeproj
-   ```
-
-2. Choose the _DashboardApp_ scheme and press **⌘R** to build and run.
-
-3. Configure the "Project Directory" to point at your development project (defaults to `~/Documents/GitStuff/Portf`).
-
-4. Use the Start/Stop/Restart controls for each task. Status chips and logs update in real time.
-
-5. Adjust the Playwright port if your dev server runs on a different localhost port.
-
-> **Tip:** Use the **Stop All Tasks** menu item under the app menu (or the shortcut **⇧⌘.**) to terminate all processes quickly.
-
-## Building from Terminal
-
-Build or run the app from Terminal using Swift Package Manager:
+1. Install dependencies:
 
 ```bash
-swift run
+npm install
 ```
 
-Note: If sandboxing prevents SPM from writing to its caches, re-run the command outside the restricted environment or from a regular Terminal session.
+2. Run in dev mode:
+
+```bash
+npm run tauri:dev
+```
+
+3. Build a release binary:
+
+```bash
+npm run tauri:build
+```
+
+4. Configure the **Project root** field inside the app (so commands run from that folder).
+
+## Notes
+
+- **Transparency** is controlled via the app’s background alpha. Some OS-level opacity APIs vary across platforms.
+- **Always on top** and **pin-to-top-edge** are applied via window APIs (best-effort depending on OS/window manager).
 
 ## Project Structure
 
-- `Package.swift` – Swift Package manifest
-- `Sources/DashboardApp` – SwiftUI app, view model, and process-management logic
-- `DashCam.xcodeproj` – Xcode project configuration
+- `src/` – React UI
+- `src-tauri/` – Tauri (Rust) backend and config
+- `legacy/` – archived SwiftUI implementation (will be removed once the Tauri port fully replaces it)
 
 ## Customization
 
-Feel free to customize the commands or add additional cards for new always-on tools your workflow requires.
+Outlets are stored locally and can be customized (commands, URLs, etc.). More advanced outlet authoring can be built on top of the outlet definitions.
 
 ## License
 

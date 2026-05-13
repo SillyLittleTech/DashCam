@@ -18,3 +18,12 @@ DerivedData/
 # Editor directories
 .vscode/
 .idea/
+
+# Node / Tauri
+node_modules/
+dist/
+.env
+.env.*
+
+# Tauri / Rust
+src-tauri/target/
